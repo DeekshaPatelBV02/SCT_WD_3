@@ -1,0 +1,99 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.game-container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+  margin: 25px auto;
+}
+
+.cell {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.7rem;
+  font-weight: bold;
+  color: #00ffe0;
+  cursor: pointer;
+  border-radius: 12px;
+  user-select: none;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+
+.cell:hover {
+  background-color: rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.cell.winner {
+  background-color: #00aa88;
+  animation: pulse 1s infinite alternate;
+  color: #fff;
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 15px #00aa88;
+    transform: scale(1);
+  }
+  to {
+    box-shadow: 0 0 25px #00ffcc;
+    transform: scale(1.05);
+  }
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  background: #00c2ff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 194, 255, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #00a2dd;
+  box-shadow: 0 0 25px rgba(0, 194, 255, 0.7);
+  transform: translateY(-2px) scale(1.03);
+}
+
+@media (max-width: 400px) {
+  .board {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+  }
+
+  .cell {
+    font-size: 2rem;
+  }
+}
